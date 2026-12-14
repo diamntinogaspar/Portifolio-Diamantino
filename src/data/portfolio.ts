@@ -100,7 +100,7 @@ export const EDUCATION: EducationItem[] = [
   {
     id: 'tecnico-medio',
     degree: 'Técnico Médio de Informática',
-    institution: 'Instituto Politécnico da Huíla',
+    institution: 'Instituto Médio Politécnico da Humpata (IMPH)',
     period: '2012 – 2015',
   },
 ];
