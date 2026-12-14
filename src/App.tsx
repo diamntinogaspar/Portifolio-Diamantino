@@ -42,9 +42,18 @@ export default function App() {
     let active = true;
     fetch('/api/health')
       .then((res) => (res.ok ? res.json() : null))
-      .then((data: {cvAvailable?: boolean} | null) => {
-        if (active && data && typeof data.cvAvailable === 'boolean') {
+      .then(async (data: {cvAvailable?: boolean} | null) => {
+        if (!active) return;
+        if (data && typeof data.cvAvailable === 'boolean') {
           setCvAvailable(data.cvAvailable);
+          return;
+        }
+        const pdfRes = await fetch('/cv-diamantino-gaspar.pdf', {
+          method: 'HEAD',
+        });
+        const contentType = pdfRes.headers.get('content-type') || '';
+        if (active && pdfRes.ok && contentType.includes('pdf')) {
+          setCvAvailable(true);
         }
       })
       .catch(() => {
